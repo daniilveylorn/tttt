@@ -96,82 +96,52 @@
       .footer-bottom > :last-child { margin-left: 0; }
     }
 
-    .design-switcher { position: fixed; z-index: 20; right: 20px; bottom: 20px; max-width: calc(100vw - 40px); color: #242424; font-size: 13px; line-height: 1.4; }
-    .design-switcher > summary { width: max-content; margin-left: auto; padding: 11px 15px; background: #171717; color: white; cursor: pointer; border: 1px solid #444; }
-    .design-switcher > summary:focus-visible, .design-switcher select:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-    .design-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(282px, calc(100vw - 40px)); max-height: calc(100dvh - 90px); overflow: auto; display: grid; gap: 12px; padding: 16px; background: white; border: 1px solid #d5d5d5; box-shadow: 0 6px 24px #0002; }
-    .design-panel label { display: grid; gap: 4px; }
-    .design-panel select { width: 100%; padding: 7px; color: var(--ink); background: white; border: 1px solid #bdbdbd; border-radius: 0; font: inherit; }
-    .design-panel .button-main { cursor: pointer; justify-self: start; }
+    .design-switcher { position: fixed; right: 20px; bottom: 20px; z-index: 20; font-size: 13px; line-height: 1.4; }
+    .design-switcher summary { padding: 11px 15px; background: #171717; color: white; cursor: pointer; }
+    .design-options { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(250px, calc(100vw - 40px)); display: grid; background: white; border: 1px solid var(--line); padding: 5px; box-shadow: 0 6px 24px #0002; }
+    .design-options button { background: white; border: 0; color: var(--ink); cursor: pointer; padding: 10px 12px; text-align: left; }
+    .design-options button[aria-pressed="true"] { border-left: 2px solid var(--red); background: #f4f4f4; font-weight: 560; }
+    .design-switcher summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .chapter-picker, .chapter-toggle { display: none; }
 
-    body[data-header="light"] .title-band { background: #f3f3f3; border-block: 1px solid #e6e6e6; padding-block: 34px; }
-    body[data-header="light"] .title-band h1 { color: var(--ink); font-size: clamp(24px, 3vw, 36px); }
-    body[data-header="line"] .title-band { background: white; padding-block: 30px 0; }
-    body[data-header="line"] .title-band .container { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    body[data-header="line"] .title-band h1 { color: var(--ink); font-size: 28px; border-left: 3px solid var(--red); padding-left: 14px; }
+    body[data-design="reference"] .title-band { background: white; padding-block: 36px 0; }
+    body[data-design="reference"] .title-band .container { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+    body[data-design="reference"] .title-band h1 { color: var(--ink); font-size: 34px; }
+    body[data-design="reference"] .policy-layout { grid-template-columns: minmax(0,760px) minmax(190px,255px); justify-content: start; gap: clamp(32px, 5vw, 88px); padding-block: 38px 72px; }
+    body[data-design="reference"] .contents { grid-column: 2; grid-row: 1; width: 100%; padding-left: 19px; border-left: 1px solid var(--line); }
+    body[data-design="reference"] .contents h2 { margin-bottom: 8px; }
+    body[data-design="reference"] .contents a { padding-block: 6px; border: 0; }
+    body[data-design="reference"] .contents li:last-child { border: 0; }
+    body[data-design="reference"] .contents a[aria-current] { color: #a7191b; font-weight: 560; }
+    body[data-design="reference"] .policy { grid-column: 1; grid-row: 1; font-size: 14.5px; line-height: 1.8; }
+    body[data-design="reference"] .policy section + section { margin-top: 40px; padding-top: 40px; }
 
-    body[data-toc="panel"] .contents { width: 100%; border: 1px solid var(--line); }
-    body[data-toc="panel"] .contents h2 { margin: 0; padding: 14px; background: #f4f4f4; }
-    body[data-toc="panel"] .contents a { padding-inline: 12px; border-left: 2px solid transparent; }
-    body[data-toc="panel"] .contents a[aria-current] { border-top-color: var(--line); border-left-color: var(--red); background: #f7f7f7; }
-    body[data-toc="panel"] .contents li:last-child { border-bottom: 0; }
-    body[data-toc="rail"] .contents ol { border-left: 1px solid var(--line); }
-    body[data-toc="rail"] .contents a { border: 0; border-left: 2px solid transparent; margin-left: -1px; padding: 7px 10px 7px 12px; }
-    body[data-toc="rail"] .contents a[aria-current] { border-left-color: var(--red); font-weight: 560; }
-    body[data-toc="rail"] .contents li:last-child { border-bottom: 0; }
+    body[data-design="chapters"] .title-band { background: #f1f1f1; padding-block: 30px; }
+    body[data-design="chapters"] .title-band h1 { color: var(--ink); font-size: 30px; }
+    body[data-design="chapters"] .contents, body[data-design="jump"] .contents { display: none; }
+    body[data-design="chapters"] .policy-layout, body[data-design="jump"] .policy-layout { display: block; max-width: 840px; padding-block: 32px 64px; }
+    body[data-design="chapters"] .policy section + section { margin-top: 0; padding-top: 0; border-top: 0; }
+    body[data-design="chapters"] .policy section { border-bottom: 1px solid var(--line); }
+    body[data-design="chapters"] .policy section h2 { margin: 0; }
+    body[data-design="chapters"] .policy section h2 > span { display: none; }
+    body[data-design="chapters"] .chapter-toggle { display: flex; width: 100%; justify-content: space-between; gap: 12px; align-items: center; padding: 16px 0; text-align: left; color: inherit; background: white; border: 0; cursor: pointer; font-stretch: inherit; }
+    .chapter-toggle::after { content: '+'; color: var(--red); font-size: 21px; }
+    .chapter-toggle[aria-expanded="true"]::after { content: '−'; }
+    body[data-design="chapters"] .chapter-body { padding-bottom: 22px; }
+    body[data-design="chapters"] .policy section:first-child { border-top: 1px solid var(--line); }
 
-    body[data-layout="editorial"] .policy-layout { grid-template-columns: minmax(185px, 225px) minmax(0, 770px); max-width: 1060px; gap: 48px; padding-block: 58px 76px; }
-    body[data-layout="editorial"] .policy { font-size: 14.5px; line-height: 1.8; }
-    body[data-layout="editorial"] .policy h2 { font-size: 21px; }
-    body[data-layout="editorial"] .policy section + section { margin-top: 40px; padding-top: 40px; }
-    body[data-layout="editorial"] .enquiry-banner { padding-top: 24px; }
-    body[data-layout="compact"] .policy-layout { padding-block: 46px 62px; gap: 30px; }
-    body[data-layout="compact"] .policy section + section { margin-top: 32px; padding-top: 32px; }
-    body[data-layout="compact"] .company-details, body[data-layout="compact"] .enquiry-types { margin-block: 24px; }
-    body[data-layout="compact"] .enquiry-banner { padding-top: 22px; }
+    body[data-design="jump"] .title-band { padding-block: 26px; }
+    body[data-design="jump"] .title-band h1 { font-size: 27px; }
+    body[data-design="jump"] .title-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: 840px; }
+    body[data-design="jump"] .chapter-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: white; }
+    .chapter-picker select { font: inherit; color: var(--ink); background: white; padding: 5px; max-width: 100%; }
+    body[data-design="jump"] .policy { font-size: 14px; }
+    body[data-design="jump"] .policy section + section { margin-top: 28px; padding-top: 28px; }
+    body[data-design="jump"] .company-details { gap: 10px; }
+    body[data-design="jump"] .company-details > div { background: white; border-block: 1px solid var(--line); }
     @media (max-width: 760px) {
-      body[data-layout="editorial"] .policy-layout, body[data-layout="compact"] .policy-layout { padding-block: 30px 48px; }
-      body[data-layout="editorial"] .policy section + section { margin-top: 32px; padding-top: 32px; }
-    }
-    .policy-shortcuts { display: none; }
-    body[data-header="utility"] .title-band { padding-block: 34px; background: #f3f3f3; color: var(--ink); }
-    body[data-header="utility"] .title-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 36px; }
-    body[data-header="utility"] .title-band h1 { color: inherit; font-size: clamp(26px, 3vw, 40px); }
-    body[data-header="utility"] .policy-shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
-    .policy-shortcuts a { text-decoration: none; border-bottom: 1px solid var(--red); }
-    body[data-header="wide"] .title-band { padding-block: 42px; border-bottom: 3px solid var(--red); }
-    body[data-header="wide"] .title-band h1 { font-size: clamp(26px, 4vw, 42px); }
-
-    body[data-toc="tabs"] .policy-layout,
-    body[data-toc="index"] .policy-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-    body[data-toc="tabs"] .contents { width: 100%; top: 0; z-index: 3; background: white; }
-    body[data-toc="tabs"] .contents h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    body[data-toc="tabs"] .contents ol { display: flex; align-items: stretch; overflow-x: auto; border-block: 1px solid var(--line); }
-    body[data-toc="tabs"] .contents li { flex: 1 0 auto; border: 0; }
-    body[data-toc="tabs"] .contents a { height: 100%; padding: 12px 10px; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; }
-    body[data-toc="tabs"] .contents a[aria-current] { border-bottom-color: var(--red); }
-    body[data-toc="tabs"] .contents a:focus-visible { outline-offset: -3px; }
-    body[data-toc="tabs"] .policy section { scroll-margin-top: 85px; }
-    body[data-toc="tabs"] .policy,
-    body[data-toc="index"] .policy { width: min(840px, 100%); }
-    body[data-toc="index"] .contents { position: static; width: min(840px, 100%); padding: 18px 20px; background: #f5f5f5; }
-    body[data-toc="index"] .contents h2 { margin-bottom: 10px; }
-    body[data-toc="index"] .contents ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 24px; }
-    body[data-toc="index"] .contents li:last-child { border-bottom: 0; }
-
-    body[data-layout="document"] .policy { font-size: 14px; line-height: 1.8; }
-    body[data-layout="document"] .policy h2 { font-size: 20px; }
-    body[data-layout="document"] .policy section + section { margin-top: 34px; padding-top: 28px; }
-    body[data-layout="document"] .company-details { gap: 0; border-block: 1px solid var(--line); }
-    body[data-layout="document"] .company-details > div { background: white; }
-    body[data-layout="document"] .company-details > div + div { border-left: 1px solid var(--line); }
-    body[data-layout="document"] .policy-layout { padding-bottom: 64px; }
-
-    @media (max-width: 760px) {
-      body[data-toc="tabs"] .contents { position: sticky; margin-bottom: 24px; }
-      body[data-toc="index"] .contents { margin-bottom: 24px; }
-      body[data-toc="index"] .contents ol { grid-template-columns: minmax(0,1fr); }
-      body[data-layout="document"] .company-details > div + div { border-left: 0; border-top: 1px solid var(--line); }
+      body[data-design="reference"] .policy-layout { display: flex; flex-direction: column; gap: 0; }
+      body[data-design="reference"] .contents { position: static; margin-bottom: 24px; }
     }
   </style>
 </head>
@@ -283,7 +253,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </nav>
 </header>
 <main>
-  <div class="title-band"><div class="container"><h1>Privacy Policy</h1><nav class="policy-shortcuts" aria-label="Privacy shortcuts"><a href="#website-storage">Cookies</a><a href="#your-rights">Your rights</a><a href="#downloads">Downloads</a></nav></div></div>
+  <div class="title-band"><div class="container"><h1>Privacy Policy</h1><label class="chapter-picker">Jump to <select id="chapter-jump"><option value="">Choose a section</option></select></label></div></div>
   <div class="container policy-layout">
     <nav class="contents" aria-labelledby="contents-title">
       <h2 id="contents-title">On this page</h2>
@@ -326,47 +296,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="footer-bottom"><span>© 2026 ETR OÜ · Registrikood: 16507511 · KMKR: EE102499483</span><div>Instagram　Facebook　LinkedIn</div><div><a href="#" class="">Privacy Policy</a>　<a href="#cookie-settings" class="">Cookies Consent</a>　Imprint</div></div>
   </div>
 </footer>
-<details class="design-switcher">
-  <summary>Design options</summary>
-  <div class="design-panel">
-    <label>Preset
-      <select id="style-preset">
-        <option value="original">Original</option>
-        <option value="editorial">Editorial</option>
-        <option value="industrial">Industrial</option>
-        <option value="quick">Quick access</option>
-        <option value="tabs">Section bar</option>
-        <option value="document">Policy document</option>
-        <option value="custom" disabled>Custom</option>
-      </select>
-    </label>
-    <label>Page header
-      <select id="style-header">
-        <option value="original">Original dark band</option>
-        <option value="light">Light title band</option>
-        <option value="line">Red accent and divider</option>
-        <option value="utility">Title with quick links</option>
-        <option value="wide">Large dark title</option>
-      </select>
-    </label>
-    <label>Contents
-      <select id="style-toc">
-        <option value="original">Original ruled list</option>
-        <option value="rail">Open vertical rail</option>
-        <option value="panel">Bordered panel</option>
-        <option value="tabs">Sticky section bar</option>
-        <option value="index">Inline section index</option>
-      </select>
-    </label>
-    <label>Page layout
-      <select id="style-layout">
-        <option value="original">Original spacing</option>
-        <option value="editorial">Editorial reading column</option>
-        <option value="compact">Compact sections</option>
-        <option value="document">Document layout</option>
-      </select>
-    </label>
-    <button class="button-main" type="button" id="reset-design">Reset to original</button>
+<details class="design-switcher"><summary>Design options</summary>
+  <div class="design-options" role="group" aria-label="Page layout">
+    <button type="button" value="original" aria-pressed="true">Original</button>
+    <button type="button" value="reference" aria-pressed="false">Reading page</button>
+    <button type="button" value="chapters" aria-pressed="false">Expandable chapters</button>
+    <button type="button" value="jump" aria-pressed="false">Jump menu</button>
   </div>
 </details>
 <script>
@@ -382,62 +317,76 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (index === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    if (document.body.dataset.toc === 'tabs') {
-      const current = sectionLinks[currentIndex];
-      const strip = current.closest('ol');
-      const visible = strip.getBoundingClientRect();
-      const bounds = current.getBoundingClientRect();
-      if (bounds.left < visible.left) strip.scrollLeft += bounds.left - visible.left;
-      if (bounds.right > visible.right) strip.scrollLeft += bounds.right - visible.right;
-    }
   }
 
   window.addEventListener('scroll', updateCurrentSection, { passive: true });
   window.addEventListener('resize', updateCurrentSection);
   window.addEventListener('load', updateCurrentSection);
   updateCurrentSection();
+  const switcher = document.querySelector('.design-switcher');
+  const choices = [...switcher.querySelectorAll('button')];
+  const picker = document.getElementById('chapter-jump');
+  const chapters = [...document.querySelectorAll('.policy section')];
+  const panels = new Map();
 
-  const preset = document.getElementById('style-preset');
-  const controls = Object.fromEntries(['header', 'toc', 'layout'].map(
-    key => [key, document.getElementById('style-' + key)]
-  ));
-  const presets = {
-    original: { header: 'original', toc: 'original', layout: 'original' },
-    editorial: { header: 'light', toc: 'rail', layout: 'editorial' },
-    industrial: { header: 'line', toc: 'panel', layout: 'compact' },
-    quick: { header: 'utility', toc: 'rail', layout: 'editorial' },
-    tabs: { header: 'wide', toc: 'tabs', layout: 'compact' },
-    document: { header: 'light', toc: 'index', layout: 'document' }
-  };
+  function setChapter(section, expanded) {
+    const { button, content } = panels.get(section);
+    button.setAttribute('aria-expanded', String(expanded));
+    content.hidden = !expanded;
+  }
 
-  function applyDesign(options) {
-    const marker = document.elementFromPoint(innerWidth / 2, innerHeight / 3);
-    const paragraph = marker?.closest('.policy p, .policy tr, .policy h2, .policy h3');
-    const before = paragraph?.getBoundingClientRect().top;
-    for (const [key, control] of Object.entries(controls)) {
-      control.value = options[key];
-      document.body.dataset[key] = control.value;
+  for (const section of chapters) {
+    const heading = section.querySelector('h2');
+    const label = heading.textContent;
+    const caption = document.createElement('span');
+    const button = document.createElement('button');
+    const content = document.createElement('div');
+    caption.textContent = label;
+    button.className = 'chapter-toggle';
+    button.type = 'button';
+    button.textContent = label;
+    content.className = 'chapter-body';
+    content.id = section.id + '-body';
+    button.setAttribute('aria-controls', content.id);
+    button.setAttribute('aria-expanded', 'true');
+    while (heading.nextSibling) content.append(heading.nextSibling);
+    heading.replaceChildren(caption, button);
+    section.append(content);
+    panels.set(section, { button, content });
+    button.addEventListener('click', () => setChapter(section, content.hidden));
+    picker.add(new Option(label, section.id));
+  }
+
+  function applyDesign(design) {
+    const current = sections[sectionLinks.findIndex(link => link.hasAttribute('aria-current'))];
+    const before = current?.getBoundingClientRect().top;
+    document.body.dataset.design = design;
+    for (const [index, section] of chapters.entries()) {
+      setChapter(section, design !== 'chapters' || section === current || (!current && index === 0));
     }
-    const match = Object.keys(presets).find(name =>
-      Object.keys(controls).every(key => presets[name][key] === options[key])
-    );
-    preset.value = match || 'custom';
-    if (paragraph) window.scrollBy(0, paragraph.getBoundingClientRect().top - before);
+    for (const button of choices) button.setAttribute('aria-pressed', String(button.value === design));
+    switcher.open = false;
+    switcher.querySelector('summary').focus({ preventScroll: true });
+    if (current && window.scrollY > 0) window.scrollBy(0, current.getBoundingClientRect().top - before);
     updateCurrentSection();
   }
 
-  preset.addEventListener('change', () => applyDesign(presets[preset.value]));
-  for (const control of Object.values(controls)) {
-    control.addEventListener('change', () => applyDesign(Object.fromEntries(
-      Object.entries(controls).map(([key, field]) => [key, field.value])
-    )));
-  }
-  document.getElementById('reset-design').addEventListener('click', () => applyDesign(presets.original));
-  const designSwitcher = document.querySelector('.design-switcher');
-  designSwitcher.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && designSwitcher.open) {
-      designSwitcher.open = false;
-      designSwitcher.querySelector('summary').focus();
+  for (const button of choices) button.addEventListener('click', () => applyDesign(button.value));
+  switcher.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      switcher.open = false;
+      switcher.querySelector('summary').focus();
+    }
+  });
+  picker.addEventListener('change', () => {
+    if (picker.value) window.location.hash = picker.value;
+    picker.selectedIndex = 0;
+  });
+  window.addEventListener('hashchange', () => {
+    const chapter = document.getElementById(window.location.hash.slice(1));
+    if (document.body.dataset.design === 'chapters' && panels.has(chapter)) {
+      setChapter(chapter, true);
+      chapter.scrollIntoView();
     }
   });
 </script>
