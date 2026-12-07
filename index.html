@@ -133,6 +133,46 @@
       body[data-layout="editorial"] .policy-layout, body[data-layout="compact"] .policy-layout { padding-block: 30px 48px; }
       body[data-layout="editorial"] .policy section + section { margin-top: 32px; padding-top: 32px; }
     }
+    .policy-shortcuts { display: none; }
+    body[data-header="utility"] .title-band { padding-block: 34px; background: #f3f3f3; color: var(--ink); }
+    body[data-header="utility"] .title-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 36px; }
+    body[data-header="utility"] .title-band h1 { color: inherit; font-size: clamp(26px, 3vw, 40px); }
+    body[data-header="utility"] .policy-shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+    .policy-shortcuts a { text-decoration: none; border-bottom: 1px solid var(--red); }
+    body[data-header="wide"] .title-band { padding-block: 42px; border-bottom: 3px solid var(--red); }
+    body[data-header="wide"] .title-band h1 { font-size: clamp(26px, 4vw, 42px); }
+
+    body[data-toc="tabs"] .policy-layout,
+    body[data-toc="index"] .policy-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    body[data-toc="tabs"] .contents { width: 100%; top: 0; z-index: 3; background: white; }
+    body[data-toc="tabs"] .contents h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    body[data-toc="tabs"] .contents ol { display: flex; align-items: stretch; overflow-x: auto; border-block: 1px solid var(--line); }
+    body[data-toc="tabs"] .contents li { flex: 1 0 auto; border: 0; }
+    body[data-toc="tabs"] .contents a { height: 100%; padding: 12px 10px; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; }
+    body[data-toc="tabs"] .contents a[aria-current] { border-bottom-color: var(--red); }
+    body[data-toc="tabs"] .contents a:focus-visible { outline-offset: -3px; }
+    body[data-toc="tabs"] .policy section { scroll-margin-top: 85px; }
+    body[data-toc="tabs"] .policy,
+    body[data-toc="index"] .policy { width: min(840px, 100%); }
+    body[data-toc="index"] .contents { position: static; width: min(840px, 100%); padding: 18px 20px; background: #f5f5f5; }
+    body[data-toc="index"] .contents h2 { margin-bottom: 10px; }
+    body[data-toc="index"] .contents ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 24px; }
+    body[data-toc="index"] .contents li:last-child { border-bottom: 0; }
+
+    body[data-layout="document"] .policy { font-size: 14px; line-height: 1.8; }
+    body[data-layout="document"] .policy h2 { font-size: 20px; }
+    body[data-layout="document"] .policy section + section { margin-top: 34px; padding-top: 28px; }
+    body[data-layout="document"] .company-details { gap: 0; border-block: 1px solid var(--line); }
+    body[data-layout="document"] .company-details > div { background: white; }
+    body[data-layout="document"] .company-details > div + div { border-left: 1px solid var(--line); }
+    body[data-layout="document"] .policy-layout { padding-bottom: 64px; }
+
+    @media (max-width: 760px) {
+      body[data-toc="tabs"] .contents { position: sticky; margin-bottom: 24px; }
+      body[data-toc="index"] .contents { margin-bottom: 24px; }
+      body[data-toc="index"] .contents ol { grid-template-columns: minmax(0,1fr); }
+      body[data-layout="document"] .company-details > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
@@ -243,7 +283,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </nav>
 </header>
 <main>
-  <div class="title-band"><div class="container"><h1>Privacy Policy</h1></div></div>
+  <div class="title-band"><div class="container"><h1>Privacy Policy</h1><nav class="policy-shortcuts" aria-label="Privacy shortcuts"><a href="#website-storage">Cookies</a><a href="#your-rights">Your rights</a><a href="#downloads">Downloads</a></nav></div></div>
   <div class="container policy-layout">
     <nav class="contents" aria-labelledby="contents-title">
       <h2 id="contents-title">On this page</h2>
@@ -294,6 +334,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <option value="original">Original</option>
         <option value="editorial">Editorial</option>
         <option value="industrial">Industrial</option>
+        <option value="quick">Quick access</option>
+        <option value="tabs">Section bar</option>
+        <option value="document">Policy document</option>
         <option value="custom" disabled>Custom</option>
       </select>
     </label>
@@ -302,6 +345,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <option value="original">Original dark band</option>
         <option value="light">Light title band</option>
         <option value="line">Red accent and divider</option>
+        <option value="utility">Title with quick links</option>
+        <option value="wide">Large dark title</option>
       </select>
     </label>
     <label>Contents
@@ -309,6 +354,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <option value="original">Original ruled list</option>
         <option value="rail">Open vertical rail</option>
         <option value="panel">Bordered panel</option>
+        <option value="tabs">Sticky section bar</option>
+        <option value="index">Inline section index</option>
       </select>
     </label>
     <label>Page layout
@@ -316,6 +363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <option value="original">Original spacing</option>
         <option value="editorial">Editorial reading column</option>
         <option value="compact">Compact sections</option>
+        <option value="document">Document layout</option>
       </select>
     </label>
     <button class="button-main" type="button" id="reset-design">Reset to original</button>
@@ -334,6 +382,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (index === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    if (document.body.dataset.toc === 'tabs') {
+      const current = sectionLinks[currentIndex];
+      const strip = current.closest('ol');
+      const visible = strip.getBoundingClientRect();
+      const bounds = current.getBoundingClientRect();
+      if (bounds.left < visible.left) strip.scrollLeft += bounds.left - visible.left;
+      if (bounds.right > visible.right) strip.scrollLeft += bounds.right - visible.right;
+    }
   }
 
   window.addEventListener('scroll', updateCurrentSection, { passive: true });
@@ -348,7 +404,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const presets = {
     original: { header: 'original', toc: 'original', layout: 'original' },
     editorial: { header: 'light', toc: 'rail', layout: 'editorial' },
-    industrial: { header: 'line', toc: 'panel', layout: 'compact' }
+    industrial: { header: 'line', toc: 'panel', layout: 'compact' },
+    quick: { header: 'utility', toc: 'rail', layout: 'editorial' },
+    tabs: { header: 'wide', toc: 'tabs', layout: 'compact' },
+    document: { header: 'light', toc: 'index', layout: 'document' }
   };
 
   function applyDesign(options) {
